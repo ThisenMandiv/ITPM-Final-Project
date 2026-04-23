@@ -1,12 +1,14 @@
 
 import { useState } from 'react';
-import { FaEnvelope, FaLock } from 'react-icons/fa';
+import { FaEnvelope, FaLock, FaEye, FaEyeSlash } from 'react-icons/fa';
 import { useUserStore } from '../store/userStore';
 
 const Login = ({ onNavigate }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [showRegister, setShowRegister] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -54,7 +56,8 @@ const Login = ({ onNavigate }) => {
     try {
       let result;
       if (showRegister) {
-        result = await register(formData.name, formData.email, formData.password);
+        // Register includes role
+        result = await register(formData.name, formData.email, formData.password, formData.role);
         if (result.success) {
           setError('✅ Registration successful! Please login.');
           setShowRegister(false);
@@ -66,7 +69,12 @@ const Login = ({ onNavigate }) => {
         result = await login(formData.email, formData.password);
         if (result.success) {
           setFormData({ name: '', email: '', password: '', confirmPassword: '' });
-          onNavigate('home');
+          // Redirect based on role
+          if (result.user.role === 'admin' || result.user.role === 'superadmin') {
+            onNavigate('admin');
+          } else {
+            onNavigate('home');
+          }
         } else {
           setError(result.message);
         }
@@ -79,12 +87,12 @@ const Login = ({ onNavigate }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-green-600 via-green-600 to-green-700 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
         {/* Header */}
         <div className="text-center mb-8">
           <div className="text-5xl mb-3">🎓</div>
-          <h1 className="text-3xl font-bold text-gray-800">StudentHub</h1>
+          <h1 className="text-3xl font-bold text-gray-800">CampusMart</h1>
           <p className="text-gray-600 mt-2">Your Campus Marketplace</p>
         </div>
 
@@ -127,13 +135,21 @@ const Login = ({ onNavigate }) => {
             <div className="flex items-center px-4 py-3 border border-gray-300 rounded-lg focus-within:ring-2 focus-within:ring-blue-500">
               <FaLock className="text-gray-400 mr-3" />
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 name="password"
                 value={formData.password}
                 onChange={handleInputChange}
                 placeholder="••••••••"
                 className="flex-1 outline-none"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword(prev => !prev)}
+                className="ml-3 text-gray-500 hover:text-gray-700 focus:outline-none"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? <FaEyeSlash /> : <FaEye />}
+              </button>
             </div>
           </div>
 
@@ -144,16 +160,26 @@ const Login = ({ onNavigate }) => {
               <div className="flex items-center px-4 py-3 border border-gray-300 rounded-lg focus-within:ring-2 focus-within:ring-blue-500">
                 <FaLock className="text-gray-400 mr-3" />
                 <input
-                  type="password"
+                  type={showConfirmPassword ? 'text' : 'password'}
                   name="confirmPassword"
                   value={formData.confirmPassword}
                   onChange={handleInputChange}
                   placeholder="••••••••"
                   className="flex-1 outline-none"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword(prev => !prev)}
+                  className="ml-3 text-gray-500 hover:text-gray-700 focus:outline-none"
+                  aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'}
+                >
+                  {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
+                </button>
               </div>
             </div>
           )}
+
+
 
           {/* Error Message */}
           {error && (
@@ -188,6 +214,8 @@ const Login = ({ onNavigate }) => {
               type="button"
               onClick={() => {
                 setShowRegister(!showRegister);
+                setShowPassword(false);
+                setShowConfirmPassword(false);
                 setError('');
                 setFormData({ name: '', email: '', password: '', confirmPassword: '' });
               }}
@@ -199,13 +227,8 @@ const Login = ({ onNavigate }) => {
         </div>
 
         {/* Demo Credentials */}
-        {!showRegister && (
-          <div className="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
-            <p className="text-xs text-gray-600 font-semibold mb-2">Demo Login:</p>
-            <p className="text-xs text-gray-600">📧 admin@test.com</p>
-            <p className="text-xs text-gray-600">🔑 password123</p>
-          </div>
-        )}
+       
+        
       </div>
     </div>
   );

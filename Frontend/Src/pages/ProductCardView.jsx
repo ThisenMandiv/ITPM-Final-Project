@@ -6,6 +6,7 @@ import { useUserStore } from '../store/userStore';
 import ProductCard from '../components/ProductCard';
 import ProductFormModal from '../components/ProductFormModal';
 import '../styles/product.css';
+import { normalizeProductStatus, getProductStatusLabel } from '../utils/productStatus';
 
 const ProductCardView = ({ onNavigate }) => {
     const { products, loading, error, fetchProducts } = useProductStore();
@@ -28,8 +29,12 @@ const ProductCardView = ({ onNavigate }) => {
     }, []);
 
     const openProductDetails = (product) => {
-        setSelectedProduct(product);
-        setShowModal(true);
+        if (onNavigate) {
+            onNavigate('productDetail', { product: product._id });
+        } else {
+            setSelectedProduct(product);
+            setShowModal(true);
+        }
     };
 
     const indexOfLastProduct = currentPage * productsPerPage;
@@ -120,6 +125,7 @@ const ProductCardView = ({ onNavigate }) => {
                             key={product._id} 
                             product={product} 
                             onClick={openProductDetails}
+                            onBuy={() => onNavigate?.('buyNow', { product })}
                         />
                     ))}
                 </div>
@@ -178,7 +184,7 @@ const ProductCardView = ({ onNavigate }) => {
                                 initial={{ scale: 0.95, opacity: 0 }}
                                 animate={{ scale: 1, opacity: 1 }}
                                 exit={{ scale: 0.95, opacity: 0 }}
-                                className="bg-white rounded-xl max-w-4xl w-full p-10 max-h-[90vh] overflow-y-auto"
+                                className="bg-white rounded-xl max-w-6xl w-full p-10 min-h-[80vh]"
                                 onClick={e => e.stopPropagation()}
                             >
                                 <div className="flex justify-between items-start mb-8">
@@ -197,7 +203,7 @@ const ProductCardView = ({ onNavigate }) => {
                                     <img
                                         src={selectedProduct.image}
                                         alt={selectedProduct.ProductName}
-                                        className="w-full h-80 object-cover rounded-lg mb-8"
+                                        className="w-full max-h-[70vh] object-contain rounded-lg mb-8"
                                     />
                                 )}
 
@@ -208,7 +214,7 @@ const ProductCardView = ({ onNavigate }) => {
                                     </div>
 
                                     <div>
-                                        <p className="text-5xl font-bold text-green-600">${selectedProduct.Price}</p>
+                                        <p className="text-5xl font-bold text-green-600">Rs. {selectedProduct.Price}</p>
                                     </div>
 
                                     <div>
@@ -223,13 +229,19 @@ const ProductCardView = ({ onNavigate }) => {
                                         </div>
                                         <div>
                                             <h4 className="font-semibold text-gray-700 text-xl">Status</h4>
+                                            {(() => {
+                                                const normalizedStatus = normalizeProductStatus(selectedProduct);
+                                                return (
                                             <p className={`font-semibold text-lg mt-1 ${
-                                                selectedProduct.status === 'Available' ? 'text-green-600' :
-                                                selectedProduct.status === 'Sold' ? 'text-red-600' :
-                                                'text-yellow-600'
+                                                normalizedStatus === 'Available' ? 'text-green-600' :
+                                                normalizedStatus === 'Sold' ? 'text-red-600' :
+                                                normalizedStatus === 'Reserved' ? 'text-yellow-600' :
+                                                'text-gray-600'
                                             }`}>
-                                                {selectedProduct.status}
+                                                {getProductStatusLabel(normalizedStatus)}
                                             </p>
+                                                );
+                                            })()}
                                         </div>
                                         <div>
                                             <h4 className="font-semibold text-gray-700 text-xl">Contact</h4>

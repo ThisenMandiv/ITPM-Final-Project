@@ -1,0 +1,518 @@
+.payment-page {
+  min-height: calc(100vh - 72px);
+  padding: 2rem 0 2.5rem;
+}
+
+.payment-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.payment-panel,
+.payment-summary {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.payment-panel {
+  padding: 1.25rem;
+}
+
+.payment-head h1 {
+  font-size: 1.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.payment-head p {
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.method-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem;
+  background: #fff;
+}
+
+.method-card + .method-card {
+  margin-top: 0.85rem;
+}
+
+.method-card.active {
+  border-color: #93c5fd;
+  background: #f8fbff;
+}
+
+.method-select {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  cursor: pointer;
+}
+
+.method-select input {
+  margin-top: 0.15rem;
+  accent-color: var(--primary);
+}
+
+.method-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.method-sub {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.method-body {
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--border);
+}
+
+.payment-address-label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 0.45rem;
+}
+
+.payment-address-input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.75rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.payment-address-input:focus {
+  outline: none;
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.saved-cards-list {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 0.8rem;
+}
+
+.saved-cards-heading {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.saved-cards-empty {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  margin-bottom: 0.7rem;
+}
+
+.saved-card-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  padding: 0.65rem 0.7rem;
+  cursor: pointer;
+}
+
+.saved-card-option.active {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.saved-card-option input {
+  accent-color: var(--primary);
+}
+
+.card-logo {
+  min-width: 104px;
+  height: 58px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-logo.visa {
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+}
+
+.visa-mark {
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  color: #1d4ed8;
+  font-style: italic;
+}
+
+.card-logo.mastercard {
+  border-color: #93c5fd;
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+}
+
+.mc-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.mc-circle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+
+.mc-red {
+  background: #ef4444;
+}
+
+.mc-orange {
+  background: #f59e0b;
+  margin-left: -4px;
+}
+
+.mc-text {
+  margin-left: 0.28rem;
+  font-size: 0.68rem;
+  font-style: italic;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.saved-card-meta {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.saved-card-meta strong {
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.saved-card-meta span {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+
+.btn-add-card,
+.btn-primary,
+.btn-light {
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btn-add-card {
+  border-color: #bfdbfe;
+  background: #eff6ff;
+  color: var(--primary);
+  padding: 0.55rem 0.85rem;
+}
+
+.btn-add-card:hover {
+  background: #dbeafe;
+}
+
+.card-form {
+  display: grid;
+  gap: 0.8rem;
+  border: 1px solid #dbeafe;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 0.9rem;
+}
+
+.card-form label {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.card-form input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.7rem;
+  font-size: 0.95rem;
+}
+
+.card-form input:focus {
+  outline: none;
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.card-row {
+  display: grid;
+  grid-template-columns: 1fr 150px;
+  gap: 0.7rem;
+}
+
+.card-form-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.card-form-head h3 {
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.card-form-head p {
+  margin-top: 0.15rem;
+  color: #16a34a;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.card-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.brand-chip {
+  height: 24px;
+  min-width: 48px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  color: #0f172a;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.brand-chip.visa {
+  color: #1d4ed8;
+}
+
+.brand-chip.mc {
+  min-width: 40px;
+}
+
+.card-number-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.scan-card-btn {
+  border: none;
+  background: transparent;
+  color: #ef4444;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.billing-row {
+  margin-top: 0.15rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 0.7rem;
+}
+
+.billing-title {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.billing-edit-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.billing-value {
+  margin-top: -0.2rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+.security-note-box {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  padding: 0.7rem;
+  color: #166534;
+}
+
+.security-note-box strong {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.security-note-box ul {
+  margin: 0;
+  padding-left: 1rem;
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+}
+
+.btn-add-card-strong {
+  padding: 0.65rem 1rem;
+  min-width: 140px;
+  border: none;
+  border-radius: 999px;
+  background: #f97316;
+  color: #fff;
+  font-weight: 800;
+}
+
+.btn-add-card-strong:hover {
+  background: #ea580c;
+}
+
+.card-form-actions,
+.payment-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.btn-primary {
+  padding: 0.6rem 1rem;
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-light {
+  padding: 0.6rem 1rem;
+  border-color: var(--border);
+  background: #fff;
+  color: var(--text-muted);
+}
+
+.btn-light:hover {
+  color: var(--text);
+  border-color: #cbd5e1;
+}
+
+.cod-note {
+  margin-top: 0.75rem;
+  padding: 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.payment-actions {
+  margin-top: 1rem;
+}
+
+.payment-summary {
+  padding: 1rem;
+  position: sticky;
+  top: 82px;
+}
+
+.payment-summary h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.8rem;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-muted);
+  margin-bottom: 0.6rem;
+}
+
+.summary-line.total {
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--border);
+}
+
+.summary-line.total strong {
+  color: var(--text);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 900px) {
+  .payment-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .payment-page {
+    padding-top: 1.2rem;
+  }
+
+  .payment-panel,
+  .payment-summary {
+    padding: 0.95rem;
+  }
+
+  .card-row {
+    grid-template-columns: 1fr;
+  }
+
+  .card-number-label-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .card-form-actions,
+  .payment-actions {
+    flex-direction: column-reverse;
+  }
+
+  .btn-primary,
+  .btn-light {
+    width: 100%;
+  }
+
+  .saved-card-option {
+    align-items: flex-start;
+  }
+
+  .btn-add-card-strong {
+    width: 100%;
+  }
+}

@@ -2,9 +2,11 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { FaBox } from 'react-icons/fa';
 import '../styles/product.css';
+import { normalizeProductStatus, getProductStatusLabel } from '../utils/productStatus';
 
-const ProductCard = ({ product, onClick }) => {
-    const { _id, ProductName, ProductType, Price, Description, Quantity, status, image } = product;
+const ProductCard = ({ product, onClick, onBuy }) => {
+    const { _id, ProductName, ProductType, Price, Description, Quantity, image } = product;
+    const normalizedStatus = normalizeProductStatus(product);
 
     const getStatusClass = (status) => {
         switch (status) {
@@ -12,8 +14,10 @@ const ProductCard = ({ product, onClick }) => {
                 return 'status-available';
             case 'Sold':
                 return 'status-sold';
-            default:
+            case 'Reserved':
                 return 'status-reserved';
+            default:
+                return 'status-available';
         }
     };
 
@@ -39,8 +43,8 @@ const ProductCard = ({ product, onClick }) => {
                     </div>
                 )}
                 <div className="product-status">
-                    <span className={`status-badge ${getStatusClass(status)}`}>
-                        {status}
+                    <span className={`status-badge ${getStatusClass(normalizedStatus)}`}>
+                        {getProductStatusLabel(normalizedStatus)}
                     </span>
                 </div>
             </div>
@@ -50,7 +54,7 @@ const ProductCard = ({ product, onClick }) => {
                 <p className="product-type">{ProductType}</p>
 
                 <div className="product-price">
-                    <span className="price-symbol">$</span>
+                    <span className="price-symbol">Rs.</span>
                     <span className="price-amount">{Price}</span>
                 </div>
 
@@ -60,9 +64,23 @@ const ProductCard = ({ product, onClick }) => {
 
                 <div className="product-footer">
                     <span className="product-quantity">Qty: {Quantity}</span>
-                    <span className="view-details">
-                        View Details <span className="arrow">→</span>
-                    </span>
+                    <div className="product-actions">
+                        {normalizedStatus === 'Available' && (
+                            <button
+                                type="button"
+                                className="buy-now-button"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    onBuy?.(product);
+                                }}
+                            >
+                                Buy Now
+                            </button>
+                        )}
+                        <span className="view-details">
+                            View Details <span className="arrow">→</span>
+                        </span>
+                    </div>
                 </div>
             </div>
         </motion.div>

@@ -1,3 +1,13 @@
+/* Global CSS Variables for Theming */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --border: #e5e7eb;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --text: #0f172a;
+  --text-muted: #64748b;
+}
 /* Tailwind CSS directives - Required for Tailwind to work */
 @tailwind base;
 @tailwind components;

@@ -2,7 +2,7 @@ import { create } from "zustand";
 import axios from "axios";
 
 const API_URL = import.meta.env.MODE === "development"
-    ? "http://localhost:5000/api/products"
+    ? "http://localhost:5001/api/products"
     : "/api/products";
 
 export const useProductStore = create((set) => ({
@@ -28,7 +28,8 @@ export const useProductStore = create((set) => ({
   fetchUserProducts: async (userId) => {
     set({ loading: true, error: null });
     try {
-      const response = await axios.get(`${API_URL}/user/${userId}`);
+      const encodedUserId = encodeURIComponent(userId);
+      const response = await axios.get(`${API_URL}/user/${encodedUserId}`);
       set({ userProducts: response.data, loading: false });
     } catch (error) {
       set({ error: error.response?.data?.message || "Error fetching user products", loading: false });

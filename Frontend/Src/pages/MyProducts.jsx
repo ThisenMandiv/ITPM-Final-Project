@@ -4,6 +4,7 @@ import { FaBox, FaEdit, FaTrash, FaPlus } from 'react-icons/fa';
 import ProductFormModal from '../components/ProductFormModal';
 import { useProductStore } from '../store/productStore';
 import { useUserStore } from '../store/userStore';
+import { normalizeProductStatus, getProductStatusLabel } from '../utils/productStatus';
 
 const MyProducts = ({ onNavigate }) => {
   const { userProducts, loading, error, fetchUserProducts, deleteProduct } = useProductStore();
@@ -157,13 +158,19 @@ const MyProducts = ({ onNavigate }) => {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{product.Quantity}</td>
                       <td className="px-6 py-4 whitespace-nowrap">
+                        {(() => {
+                          const normalizedStatus = normalizeProductStatus(product);
+                          return (
                         <span className={`px-2.5 py-1 rounded-full text-xs font-medium ${
-                          product.status === 'Available' ? 'bg-green-100 text-green-800' : 
-                          product.status === 'Sold' ? 'bg-red-100 text-red-800' : 
-                          'bg-yellow-100 text-yellow-800'
+                          normalizedStatus === 'Available' ? 'bg-green-100 text-green-800' : 
+                          normalizedStatus === 'Sold' ? 'bg-red-100 text-red-800' : 
+                          normalizedStatus === 'Reserved' ? 'bg-yellow-100 text-yellow-800' :
+                          'bg-gray-100 text-gray-700'
                         }`}>
-                          {product.status}
+                          {getProductStatusLabel(normalizedStatus)}
                         </span>
+                          );
+                        })()}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{product.Contact}</td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">

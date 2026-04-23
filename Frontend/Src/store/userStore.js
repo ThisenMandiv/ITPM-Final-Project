@@ -7,12 +7,13 @@ export const useUserStore = create(
       user: null,
       token: null,
       isAuthenticated: false,
+      isAdmin: false,
       userId: null,
       
       // Login user
       login: async (email, password) => {
         try {
-          const response = await fetch("http://localhost:5000/api/auth/login", {
+          const response = await fetch("http://localhost:5001/api/auth/login", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -26,10 +27,12 @@ export const useUserStore = create(
             throw new Error(data.message || "Login failed");
           }
 
+          const isAdminRole = data.user.role === 'admin' || data.user.role === 'superadmin';
           set({ 
             user: data.user, 
             token: data.token, 
             isAuthenticated: true,
+            isAdmin: isAdminRole,
             userId: data.user.id
           });
 
@@ -40,14 +43,14 @@ export const useUserStore = create(
       },
 
       // Register user
-      register: async (name, email, password) => {
+      register: async (name, email, password, role) => {
         try {
-          const response = await fetch("http://localhost:5000/api/auth/register", {
+          const response = await fetch("http://localhost:5001/api/auth/register", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
             },
-            body: JSON.stringify({ name, email, password }),
+            body: JSON.stringify({ name, email, password, role }),
           });
 
           const data = await response.json();
@@ -62,16 +65,20 @@ export const useUserStore = create(
         }
       },
 
+      updateUser: (updatedUser) => {
+        set({ user: updatedUser });
+      },
+
       // Logout user
       logout: async () => {
         try {
-          await fetch("http://localhost:5000/api/auth/logout", {
+          await fetch("http://localhost:5001/api/auth/logout", {
             method: "POST",
           });
         } catch (error) {
           console.error("Logout error:", error);
         } finally {
-          set({ user: null, token: null, isAuthenticated: false, userId: null });
+          set({ user: null, token: null, isAuthenticated: false, isAdmin: false, userId: null });
         }
       },
 
@@ -84,9 +91,9 @@ export const useUserStore = create(
       },
 
       // Check if user is admin
-      isAdmin: () => {
-        const state = useUserStore.getState();
-        return state.user?.role === "admin";
+      checkIsAdmin: () => {
+        const state = get();
+        return state.user?.role === "admin" || state.user?.role === "superadmin";
       },
     }),
     {
