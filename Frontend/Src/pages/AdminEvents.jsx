@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { getEvents, createEvent, updateEvent, deleteEvent } from '../api/events';
+// AdminEvents.jsx - Admin interface for managing events with enhanced UI and features
 
 const AdminEvents = () => {
   const [events, setEvents] = useState([]);
